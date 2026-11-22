@@ -55,13 +55,16 @@ pip install -r requirements.txt
 ```
 
 Определите переменные окружения. Создайте файл `.env` в каталоге `star_burger/` и заполните заполните переменные своими значениями.
-Перед использованием получите API ключ в [кабинете разработчика](https://yandex.ru/maps-api/console).
+Перед использованием получите API ключ в [кабинете разработчика](https://yandex.ru/maps-api/console), а также токен [Rollbar](https://rollbar.com) (см. ниже).
 ```sh
 SECRET_KEY=укажите_свой_секретный_ключ
 DEBUG=True
 ALLOWED_HOSTS=127.0.0.1,localhost
 YANDEX_GEOCODER_API_KEY=укажите_свой_API_ключ
+ROLLBAR_ACCESS_TOKEN=укажите_свой_токен_rollbar
+ROLLBAR_ENVIRONMENT=development
 ```
+Как получить токен Rollbar: создайте проект на [rollbar.com](https://rollbar.com) (SDK — Django), в настройках проекта откройте `Project access tokens` и создайте токен с областью `post_server_item`. Полное значение токена показывается только один раз сразу после создания, скопируйте его в `.env`.
 
 Создайте файл базы данных SQLite и отмигрируйте её следующей командой:
 
@@ -152,6 +155,8 @@ Parcel будет следить за файлами в каталоге `bundle
 - `SECRET_KEY` — секретный ключ проекта. Он отвечает за шифрование на сайте. Например, им зашифрованы все пароли на вашем сайте.
 - `ALLOWED_HOSTS` — [см. документацию Django](https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts)
 - `YANDEX_GEOCODER_API_KEY` — укажите свой API ключ из [кабинета разработчика](https://yandex.ru/maps-api/console).
+- `ROLLBAR_ACCESS_TOKEN` — токен проекта в [Rollbar](https://rollbar.com) с областью `post_server_item`. Через него на сайт приходят сообщения об ошибках.
+- `ROLLBAR_ENVIRONMENT` — название окружения в Rollbar. На сервере поставьте `production`, при локальной разработке `development`.
 
 ## Цели проекта
 

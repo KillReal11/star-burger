@@ -6,3 +6,5 @@ environs[django]==14.2.*
 django-phonenumber-field[phonenumbers]==9.0.0
 requests==2.34.2
 geopy==2.5.0
+gunicorn==27.0.1
+rollbar==1.5.0
