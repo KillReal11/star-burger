@@ -24,7 +24,7 @@ echo "Перезапускаю сервис..."
 systemctl restart star_burger.service
 
 echo "Уведомляю Rollbar о деплое..."
-source star_burger/.env
+source .env
 REVISION=$(git rev-parse HEAD)
 
 curl https://api.rollbar.com/api/1/deploy \
