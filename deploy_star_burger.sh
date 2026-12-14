@@ -32,4 +32,4 @@ curl https://api.rollbar.com/api/1/deploy \
   -H "Content-Type: application/json" \
   -d "{\"environment\": \"$ROLLBAR_ENVIRONMENT\", \"revision\": \"$REVISION\", \"local_username\": \"$(whoami)\", \"status\": \"succeeded\"}"
 echo
-echo -e "\033[32mДеплой успешно завершён!\033[32m"
+echo -e "\033[32mДеплой успешно завершён!\033[0m"
