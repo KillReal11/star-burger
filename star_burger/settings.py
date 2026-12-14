@@ -9,7 +9,6 @@ env.read_env()
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
 
-
 SECRET_KEY = env("SECRET_KEY")
 DEBUG = env.bool("DEBUG", True)
 YANDEX_GEOCODER_API_KEY = env.str("YANDEX_GEOCODER_API_KEY")
