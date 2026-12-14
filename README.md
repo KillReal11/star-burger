@@ -64,16 +64,19 @@ ALTER ROLE starburger SET timezone TO 'UTC';
 GRANT ALL PRIVILEGES ON DATABASE starburgerdb TO starburger;
 ```
 
-Определите переменные окружения. Создайте файл `.env` в каталоге `star_burger/` и заполните заполните переменные своими значениями.
+Определите переменные окружения. Создайте файл `.env` в каталоге `star_burger/` и заполните переменные своими значениями.
 Перед использованием получите API ключ в [кабинете разработчика](https://yandex.ru/maps-api/console), а также токен [Rollbar](https://rollbar.com) (см. ниже).
+Если не задать настройки Rollbar – будут использованы значения по умолчанию и отчеты отправляться не будут.
+
 ```sh
 SECRET_KEY=укажите_свой_секретный_ключ
 DEBUG=True
 ALLOWED_HOSTS=127.0.0.1,localhost
 YANDEX_GEOCODER_API_KEY=укажите_свой_API_ключ
-ROLLBAR_ACCESS_TOKEN=укажите_свой_токен_rollbar
-ROLLBAR_ENVIRONMENT=development
 DATABASE_URL=postgres://starburger:укажите_свой_пароль@localhost:5432/starburgerdb
+# --- Опционально (мониторинг) ---
+# ROLLBAR_ACCESS_TOKEN=укажите_свой_токен_rollbar
+# ROLLBAR_ENVIRONMENT=development
 ```
 `DATABASE_URL` собирается по шаблону `postgres://пользователь:пароль@хост:порт/имя_базы`. Если в пароле есть спецсимволы, закодируйте их (например, `@` → `%40`). Файл `.env` не должен попадать в репозиторий.
 
@@ -169,6 +172,8 @@ Parcel будет следить за файлами в каталоге `bundle
 - `SECRET_KEY` — секретный ключ проекта. Он отвечает за шифрование на сайте. Например, им зашифрованы все пароли на вашем сайте.
 - `ALLOWED_HOSTS` — [см. документацию Django](https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts)
 - `YANDEX_GEOCODER_API_KEY` — укажите свой API ключ из [кабинета разработчика](https://yandex.ru/maps-api/console).
+
+Следующие параметры являются опциональными для мониторинга:
 - `ROLLBAR_ACCESS_TOKEN` — токен проекта в [Rollbar](https://rollbar.com) с областью `post_server_item`. Через него на сайт приходят сообщения об ошибках.
 - `ROLLBAR_ENVIRONMENT` — название окружения в Rollbar. На сервере поставьте `production`, при локальной разработке `development`.
 
